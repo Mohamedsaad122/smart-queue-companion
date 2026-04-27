@@ -105,13 +105,16 @@ const Index: React.FC = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 lg:py-32">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5  to-primary/10" />
+      <section 
+        className="relative overflow-hidden py-20 lg:py-32 bg-cover bg-center bg-no-repeat animate-fade-in"
+        style={{ backgroundImage: 'url(/hero-bg.png)' }}
+      >
+        {/* Background overlay for Light and Dark modes */}
+        <div className="absolute inset-0 bg-white/30 dark:bg-gray-900/80 transition-colors duration-300" />
         
         {/* Decorative elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl opacity-50 mix-blend-multiply dark:mix-blend-lighten" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-50 mix-blend-multiply dark:mix-blend-lighten" />
         
         <div className="container relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -127,7 +130,7 @@ const Index: React.FC = () => {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto animate-slide-up animation-delay-100">
+            <p className="text-lg md:text-xl text-black dark:text-muted-foreground mb-10 max-w-2xl mx-auto animate-slide-up animation-delay-100 font-medium">
               {t.heroSubtitle}
             </p>
 
